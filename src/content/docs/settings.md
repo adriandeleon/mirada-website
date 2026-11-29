@@ -12,7 +12,8 @@ moment you make it; there is no Save button.
 
 ## Appearance
 
-- **Theme**: follow the system, light, dark, or **high contrast**: black, white and saturated
+- **Theme**: follow the system (the default: Editora's **Caret & Ink** pair, light or dark as the
+  system is), light, dark, or **high contrast**: black, white and saturated
   colours, every text at 7:1 or better. Windows' own high-contrast mode switches Mirada to it and
   back. Following the system tracks it as it changes. On
   macOS and Windows the current thumbnail, the palette's highlighted row and every selection take
