@@ -1,6 +1,6 @@
 ---
 title: Settings
-description: Every setting in Mirada's Settings window, and the plain settings.properties file behind it, with where it lives on each platform.
+description: Every setting in Mirada's Settings window, and the plain settings.json file behind it, with where it lives on each platform.
 category: Make it yours
 order: 10
 ---
@@ -12,7 +12,8 @@ moment you make it; there is no Save button.
 
 ## Appearance
 
-- **Theme**: follow the system, light, dark, or **high contrast**: black, white and saturated
+- **Theme**: follow the system (the default: Editora's **Caret & Ink** pair, light or dark as the
+  system is), light, dark, or **high contrast**: black, white and saturated
   colours, every text at 7:1 or better. Windows' own high-contrast mode switches Mirada to it and
   back. Following the system tracks it as it changes. On
   macOS and Windows the current thumbnail, the palette's highlighted row and every selection take
@@ -48,8 +49,9 @@ moment you make it; there is no Save button.
 
 ## Keys
 
-- **Keymap**: Mirada's own keys or Emacs's. It also sets the keys that move in the palette, its
-  pickers and the lists; see [The command palette](/docs/keyboard#the-command-palette).
+- **Keymap**: Mirada's own keys (CUA), Emacs's, IntelliJ IDEA's, VS Code's or Sublime Text's; see
+  [Keymaps](/docs/keyboard#keymaps). It also sets the keys that move in the palette, its pickers and
+  the lists; see [The command palette](/docs/keyboard#the-command-palette).
 - **Command palette**: the keys that open it. See [Changing the palette's keys](/docs/keyboard#changing-the-palettes-keys).
 - **Command keys**: every command with its keys, searchable by name or key. Give a command a key,
   take its keys away, or put the keymap's back; a key another command has is named, and moves only
@@ -57,33 +59,50 @@ moment you make it; there is no Save button.
 
 ## The settings file
 
-Settings are a plain `settings.properties` file in `~/.mirada`, on every system, meant to be
+Settings are a plain JSON file, `settings.json`, in `~/.mirada`, on every system, meant to be
 readable and editable by hand. Mirada 0.3.0 and earlier kept it in
 `~/Library/Application Support/Mirada` on macOS and `%APPDATA%\Mirada` on Windows: the first start
 that finds no `~/.mirada` moves that folder there, once, and says so in the Debug Log.
 `--config-dir <dir>` or `--dev` (`~/.mirada-dev`) keeps another set apart, and wins over
 `MIRADA_CONFIG_DIR`. Every value is
 checked as it is read, and one out of range is brought back into it, so a bad edit cannot break the
-next start; a file that will not parse at all is simply the defaults.
+next start. A file that is not valid JSON at all (a missing comma, a quote left open) is kept beside
+it as `settings.json.corrupt.bak` to mend, and Mirada starts with the defaults.
 
-```properties
-theme=system
-ui.zoom=100
-window.titleBarMenus=true
-start.thumbnails=false
-start.info=false
-controls.hideSeconds=2
-sort.by=name
-sort.reversed=false
-view.keepZoom=false
-thumbnails.side=false
-thumbnails.names=false
-thumbnails.captions=false
-slideshow.seconds=5
-palette.keys=C-S-p M-x f1
+The file is one value per setting, the file's version first and the rest in alphabetical order:
+
+```json
+{
+  "schemaVersion" : 5,
+  "controls.hideSeconds" : 2,
+  "keymap" : "cua",
+  "palette.keys" : "C-S-p M-x f1",
+  "slideshow.seconds" : 5,
+  "sort.by" : "name",
+  "sort.reversed" : false,
+  "start.info" : false,
+  "start.thumbnails" : false,
+  "theme" : "system",
+  "thumbnails.captions" : false,
+  "thumbnails.names" : false,
+  "thumbnails.side" : false,
+  "ui.zoom" : 100,
+  "updates.check" : true,
+  "view.keepZoom" : false,
+  "window.statusBar" : true,
+  "window.titleBarMenus" : true
+}
 ```
 
-Where Mirada was is kept beside it, in `session.properties`: the window's place and size, which
+Leave `schemaVersion` as it is: it tells Mirada which version of the file it is reading. A file
+written by a newer Mirada is kept as `settings.json.v<n>.bak` and the defaults load, so an older
+Mirada never overwrites it unseen.
+
+Mirada 0.4.0 and earlier kept the same settings in `settings.properties`, one `key=value` per line.
+The first start of a newer Mirada writes them to `settings.json` and keeps the old file as
+`settings.properties.bak`; the bookmarks move from `bookmarks.properties` the same way.
+
+Where Mirada was is kept beside it, in `session.json`: the window's place and size, which
 panels were open, the last ten folders for Open Recent, and the zoom of the last image you left
 zoomed in, which comes back when you open that image again. It describes this computer, so Export
 Configuration leaves it out. Mirada 0.4.0 and earlier kept the window's place and the recent folders

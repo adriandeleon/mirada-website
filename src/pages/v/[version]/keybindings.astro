@@ -1,0 +1,55 @@
+---
+import { href } from "../../../lib/site";
+import Layout from "../../../layouts/Layout.astro";
+import KeybindingsTable from "../../../components/KeybindingsTable.astro";
+import type { CmdGroup } from "../../../lib/commands";
+import { version as current } from "../../../lib/mirada";
+
+// One release's own Keybindings page, /v/<version>/keybindings/, from what that release shipped
+// (src/data/keybindings/<version>.json, written by scripts/GenCommands.java at its tag). The
+// palette's help key in that release opens it at the selected command's row (PAL-08, Pauta 6.2.0),
+// so a key or a command that changed later never sends anyone to the wrong place.
+type Release = { version: string; ref: string; groups: CmdGroup[] };
+
+export function getStaticPaths() {
+  const releases = import.meta.glob<Release>("../../../data/keybindings/*.json", { eager: true, import: "default" });
+  return Object.values(releases).map((release) => ({ params: { version: release.version }, props: { release } }));
+}
+
+const { release } = Astro.props as { release: Release };
+const total = release.groups.reduce((n, g) => n + g.commands.length, 0);
+---
+
+<Layout
+  title={`Keybindings in Mirada ${release.version} — Mirada`}
+  description={`Every command of Mirada ${release.version} with its keys on Linux, Windows and macOS.`}
+  ogImage="og/keybindings.png"
+>
+  <main class="page" data-pagefind-ignore>
+    <h1>Keybindings in Mirada {release.version}</h1>
+    <p class="lead">
+      All {total} commands of Mirada {release.version}, as it shipped. The keys of the newest
+      release, {current}, are on <a href={href("/keybindings")}>Keybindings</a>.
+    </p>
+    <KeybindingsTable groups={release.groups} />
+  </main>
+</Layout>
+
+<style>
+  .page {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 3rem 1.25rem 2rem;
+  }
+  h1 {
+    font-size: 2.4rem;
+    margin: 0 0 0.5rem;
+    letter-spacing: -0.02em;
+  }
+  .lead {
+    color: var(--muted);
+    font-size: 1.05rem;
+    margin: 0 0 2rem;
+    max-width: 48rem;
+  }
+</style>

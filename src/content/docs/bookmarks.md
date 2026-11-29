@@ -5,7 +5,7 @@ category: Using Mirada
 order: 6.5
 ---
 
-Mirada keeps bookmarks and notes of its own on images and folders, in `bookmarks.properties` beside
+Mirada keeps bookmarks and notes of its own on images and folders, in `bookmarks.json` beside
 the settings, never in the file.
 
 | Key | Does |

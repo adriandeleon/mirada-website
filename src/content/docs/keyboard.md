@@ -1,6 +1,6 @@
 ---
 title: Keyboard and the palette
-description: How Mirada's keys are chosen, the command palette and its own keys, Go to Image and Open Recent, the Mac's keys, and changing any command's keys, the palette's included.
+description: How Mirada's keys are chosen, the keymaps, the command palette and its own keys, Go to Image and Open Recent, the Mac's keys, and changing any command's keys, the palette's included.
 category: Make it yours
 order: 9
 ---
@@ -21,6 +21,34 @@ lists them all.
   <kbd>⌘I</kbd> shows the properties, <kbd>⌘R</kbd> and <kbd>⌘L</kbd> rotate and <kbd>⌃⌘F</kbd> is
   full screen, as in Preview and Finder. Mirada's own keys work there too, and <kbd>Backspace</kbd>
   alone always steps back: it never deletes anything.
+- **<kbd>F6</kbd> moves between the image and the panels.** **Next Region** and **Previous Region**
+  (<kbd>F6</kbd> and <kbd>Shift+F6</kbd>, or <kbd>Alt+Page Down</kbd> and <kbd>Alt+Page Up</kbd>)
+  take the focus from the image to the thumbnail strip and the properties sidebar while they are
+  open, and ring the one it is in. A screen reader reads where you are; the keys still step, zoom
+  and turn the image wherever the focus is.
+
+## Keymaps
+
+**Settings › Keys › Keymap** chooses the keys Mirada starts from, and your own go on top of them:
+
+- **CUA**, Mirada's own, described above; the default.
+- **Emacs**: <kbd>N</kbd> and <kbd>P</kbd> step, <kbd>C-s</kbd> goes to an image, <kbd>C-g</kbd>
+  cancels, <kbd>C-n</kbd> and <kbd>C-p</kbd> move in the palette and the lists.
+- **IntelliJ IDEA**, **VS Code** and **Sublime Text**: Mirada's viewing keys, with the editor's own
+  for what an editor does too. They help when your hands already know one of them.
+
+| Command | IntelliJ IDEA | VS Code | Sublime Text |
+| --- | --- | --- | --- |
+| Go to Image… | <kbd>Ctrl+Shift+N</kbd> (<kbd>⇧⌘O</kbd>), or <kbd>Ctrl+P</kbd> | <kbd>Ctrl+P</kbd> (<kbd>⌘P</kbd>) | <kbd>Ctrl+P</kbd> (<kbd>⌘P</kbd>) |
+| Open Recent… | <kbd>Ctrl+E</kbd> (<kbd>⌘E</kbd>) | <kbd>Ctrl+R</kbd> (<kbd>⌃R</kbd>) | <kbd>Ctrl+Shift+O</kbd> (<kbd>⇧⌘O</kbd>) |
+| Settings | <kbd>Ctrl+Alt+S</kbd> (<kbd>⌘,</kbd>) | <kbd>Ctrl+,</kbd> (<kbd>⌘,</kbd>) | <kbd>Ctrl+,</kbd> (<kbd>⌘,</kbd>) |
+| Close Window | <kbd>Ctrl+F4</kbd> or <kbd>Ctrl+W</kbd> (<kbd>⌘W</kbd>) | <kbd>Ctrl+W</kbd> (<kbd>⌘W</kbd>) | <kbd>Ctrl+W</kbd> (<kbd>⌘W</kbd>) |
+| Thumbnails, Image Properties | <kbd>Alt+1</kbd>, <kbd>Alt+7</kbd> (<kbd>⌘7</kbd>), and <kbd>T</kbd>, <kbd>I</kbd> | <kbd>T</kbd>, <kbd>I</kbd> | <kbd>T</kbd>, <kbd>I</kbd> |
+
+In VS Code's keymap <kbd>Ctrl+R</kbd> opens a recent folder, so turning is <kbd>R</kbd> and
+<kbd>Shift+R</kbd> alone. The palette opens with its own keys in every keymap (see
+[Changing the palette's keys](#changing-the-palettes-keys)), which are VS Code's and Sublime Text's;
+IntelliJ IDEA's <kbd>Ctrl+Shift+A</kbd> is one you can add there.
 
 ## The command palette
 
@@ -35,13 +63,18 @@ cannot run right now, such as Next Image on the last image, is greyed, with the 
 Inside the palette, its pickers, the Message Log and the Bookmarks and Notes list, the keys that
 move follow your keymap (**Settings › Keys › Keymap**):
 
-| Key | Mirada's keymap | Emacs's keymap |
+| Key | Mirada's keymap (and IntelliJ IDEA's, VS Code's and Sublime Text's) | Emacs's keymap |
 | --- | --- | --- |
 | Move the selection a row | <kbd>↑</kbd> <kbd>↓</kbd> | <kbd>C-p</kbd> <kbd>C-n</kbd>, and the arrows |
 | Move by a page | <kbd>Page Up</kbd> <kbd>Page Down</kbd> | <kbd>M-v</kbd> <kbd>C-v</kbd>, and Page Up and Down |
 | The first and the last row | <kbd>Ctrl+Home</kbd> <kbd>Ctrl+End</kbd> (<kbd>⌘</kbd> on a Mac) | <kbd>M-&lt;</kbd> <kbd>M-&gt;</kbd> |
 | Run the selected command | <kbd>Enter</kbd> | <kbd>Enter</kbd> |
+| Open the selected command's page | <kbd>Ctrl+H</kbd> | <kbd>Shift+F1</kbd> |
 | Close | <kbd>Esc</kbd> | <kbd>Esc</kbd> or <kbd>C-g</kbd> |
+
+The help key opens the command's row on the Keybindings page of your own version of Mirada (from
+0.5.0), so its keys and its words are the ones you have. A keymap that takes all three of
+<kbd>Ctrl+H</kbd>, <kbd>F1</kbd> and <kbd>Shift+F1</kbd> for commands leaves the palette without one.
 
 Closing the palette or a picker puts the focus back where it was.
 
@@ -63,11 +96,11 @@ key…**, then press it; pressing one that is already there takes it off; **Defa
 back. A key you choose there wins over whatever it did before, so you can give the palette
 <kbd>Space</kbd> or <kbd>P</kbd> if you would rather.
 
-They are kept in `settings.properties` as `palette.keys`, in Emacs-style tokens, which you can edit
+They are kept in `settings.json` as `palette.keys`, in Emacs-style tokens, which you can edit
 by hand:
 
-```properties
-palette.keys=C-S-p M-x f1
+```json
+"palette.keys" : "C-S-p M-x f1"
 ```
 
 `C-` is <kbd>Ctrl</kbd>, `S-` <kbd>Shift</kbd>, `M-` <kbd>Alt</kbd> (<kbd>Option</kbd> on a Mac) and
@@ -93,12 +126,12 @@ gives it to the new command, and the other one keeps the rest of its keys; **Can
 where it was. Default asks the same way when one of the keymap's keys has gone to another command
 since. The palette's last key is never taken, so there is always a way in.
 
-They are kept in `settings.properties` as `keys.<command id>`, which you can also edit by hand; a
-blank value takes a command's keys away:
+They are kept in `settings.json` as `keys.<command id>`, which you can also edit by hand; a blank
+value (`""`) takes a command's keys away:
 
-```properties
-keys.go.next=n space
-keys.tool.properties=C-i
+```json
+"keys.go.next" : "n space",
+"keys.tool.properties" : "C-i"
 ```
 
 Each command's id, such as `go.next` or `editor.save`, is in Mirada's

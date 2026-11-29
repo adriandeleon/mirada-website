@@ -64,6 +64,15 @@ removes or discards.
 While the editor is open, nothing changes the image under it: stepping, trashing and renaming are
 turned away until it closes.
 
+## If Mirada ends before you save
+
+While you edit, Mirada keeps a copy of the crop, turns and flips (not the picture, which is still the
+file's) in `recovery/` in its settings folder, and deletes it once you save or discard. If Mirada
+ends with the edit still open, from a crash, a forced quit or a power cut, the next start asks
+**Reopen the unsaved edit of photo.jpg?** **Reopen** opens the image with the edit in the editor,
+still unsaved; **Cancel** keeps it for another start. An edit whose image has gone since is let go,
+and the Message Log says so.
+
 ## What a saved edit keeps
 
 - **The EXIF**, into a JPEG or PNG: the camera, lens, exposure, date and location, from a JPEG,
