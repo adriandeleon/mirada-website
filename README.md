@@ -145,7 +145,7 @@ kind, each rule ID linked to the edition's rule. It reads the newest release tag
 
 ```bash
 java scripts/GenPauta.java                          # ../Mirada
-java scripts/GenPauta.java /path/to/Mirada --ref=pauta-6.1.0
+java scripts/GenPauta.java /path/to/Mirada --ref=pauta-6.2.0
 ```
 
 ## Not ported (yet)
