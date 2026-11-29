@@ -51,6 +51,9 @@ moment you make it; there is no Save button.
 - **Keymap**: Mirada's own keys or Emacs's. It also sets the keys that move in the palette, its
   pickers and the lists; see [The command palette](/docs/keyboard#the-command-palette).
 - **Command palette**: the keys that open it. See [Changing the palette's keys](/docs/keyboard#changing-the-palettes-keys).
+- **Command keys**: every command with its keys, searchable by name or key. Give a command a key,
+  take its keys away, or put the keymap's back; a key another command has is named, and moves only
+  once you say so. See [Your own keys](/docs/keyboard#your-own-keys).
 
 ## The settings file
 
