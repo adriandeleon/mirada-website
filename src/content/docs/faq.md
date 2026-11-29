@@ -68,7 +68,8 @@ Mirada. Mirada 0.3.0 and earlier closed on Escape on Linux, as GNOME's Image Vie
 ## Where are my settings?
 
 In `settings.properties`, in `~/.mirada` on every system (an older Mirada's folder on macOS or
-Windows is moved there once). See [Settings](/docs/settings#the-settings-file).
+Windows is moved there once), with where Mirada was (the window, the panels, the recent folders) in
+`session.properties` beside it. See [Settings](/docs/settings#the-settings-file).
 
 ## How do I report a problem?
 

@@ -29,12 +29,12 @@ moment you make it; there is no Save button.
 
 ## Viewer
 
-- **Thumbnails at start**: open the [thumbnail strip](/docs/the-folder#the-thumbnail-strip) when
-  Mirada starts. <kbd>T</kbd> toggles it any time.
+- **Thumbnails at start**: open the [thumbnail strip](/docs/the-folder#the-thumbnail-strip) every
+  time Mirada starts. Off, it opens as you left it. <kbd>T</kbd> toggles it any time.
 - **Thumbnails at the side**, **File names under thumbnails**, **File names instead of pictures**:
   the strip's layout.
-- **Properties at start**: open the [properties sidebar](/docs/properties) when Mirada starts.
-  <kbd>I</kbd> toggles it.
+- **Properties at start**: open the [properties sidebar](/docs/properties) every time Mirada
+  starts. Off, it opens as you left it. <kbd>I</kbd> toggles it.
 - **Hide controls after**: how long the pointer rests before the floating controls fade, 1 to 10
   seconds (2 by default).
 - **Keep zoom when stepping**: keep the zoom and position when moving to another image, to compare
@@ -80,4 +80,8 @@ slideshow.seconds=5
 palette.keys=C-S-p M-x f1
 ```
 
-Mirada also keeps the window's place and size there, and the last ten folders for Open Recent.
+Where Mirada was is kept beside it, in `session.properties`: the window's place and size, which
+panels were open, the last ten folders for Open Recent, and the zoom of the last image you left
+zoomed in, which comes back when you open that image again. It describes this computer, so Export
+Configuration leaves it out. Mirada 0.4.0 and earlier kept the window's place and the recent folders
+in `settings.properties`; the first start moves them over.
