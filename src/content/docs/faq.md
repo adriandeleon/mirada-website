@@ -71,6 +71,15 @@ In `settings.properties`, in `~/.mirada` on every system (an older Mirada's fold
 Windows is moved there once), with where Mirada was (the window, the panels, the recent folders) in
 `session.properties` beside it. See [Settings](/docs/settings#the-settings-file).
 
+## An image will not open, or something does not work. What do I check?
+
+**Help › Doctor** checks what Mirada needs from your system, one row each: the image codecs
+(libjpeg-turbo, libwebp, libheif and libjxl: whether each loaded, bundled with Mirada or the
+system's, and its version), the settings folder, the trash, the print dialog on Linux and the Java
+runtime. A row that is not OK says what to do and links to where to read more: a missing libheif,
+for one, means HEIC and AVIF photos do not open, and reinstalling Mirada brings it back. **Copy as
+text** puts the whole list on the clipboard, for a bug report.
+
 ## How do I report a problem?
 
 **Help › Report a Problem…** writes a report (the version, the runtime, the codecs, the system,
