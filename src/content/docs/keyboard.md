@@ -96,11 +96,11 @@ key…**, then press it; pressing one that is already there takes it off; **Defa
 back. A key you choose there wins over whatever it did before, so you can give the palette
 <kbd>Space</kbd> or <kbd>P</kbd> if you would rather.
 
-They are kept in `settings.properties` as `palette.keys`, in Emacs-style tokens, which you can edit
+They are kept in `settings.json` as `palette.keys`, in Emacs-style tokens, which you can edit
 by hand:
 
-```properties
-palette.keys=C-S-p M-x f1
+```json
+"palette.keys" : "C-S-p M-x f1"
 ```
 
 `C-` is <kbd>Ctrl</kbd>, `S-` <kbd>Shift</kbd>, `M-` <kbd>Alt</kbd> (<kbd>Option</kbd> on a Mac) and
@@ -110,12 +110,12 @@ bad edit never leaves the palette without a way in.
 
 ## Your own keys
 
-Any command can be given keys of your own in `settings.properties`, as `keys.<command id>`, and they
-win over the keymap's; a blank value takes its keys away:
+Any command can be given keys of your own in `settings.json`, as `keys.<command id>`, and they
+win over the keymap's; a blank value (`""`) takes its keys away:
 
-```properties
-keys.go.next=n space
-keys.tool.properties=C-i
+```json
+"keys.go.next" : "n space",
+"keys.tool.properties" : "C-i"
 ```
 
 Each command's id, such as `go.next` or `editor.save`, is in Mirada's

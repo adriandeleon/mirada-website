@@ -67,9 +67,11 @@ Mirada. Mirada 0.3.0 and earlier closed on Escape on Linux, as GNOME's Image Vie
 
 ## Where are my settings?
 
-In `settings.properties`, in `~/.mirada` on every system (an older Mirada's folder on macOS or
-Windows is moved there once), with where Mirada was (the window, the panels, the recent folders) in
-`session.properties` beside it. See [Settings](/docs/settings#the-settings-file).
+In `settings.json`, in `~/.mirada` on every system (an older Mirada's folder on macOS or Windows is
+moved there once), with where Mirada was (the window, the panels, the recent folders) in
+`session.json` and your bookmarks and notes in `bookmarks.json` beside it. Mirada 0.4.0 and earlier
+kept them in `.properties` files; the first start of a newer Mirada converts them to JSON and keeps
+each old file as `<name>.properties.bak`. See [Settings](/docs/settings#the-settings-file).
 
 ## An image will not open, or something does not work. What do I check?
 
