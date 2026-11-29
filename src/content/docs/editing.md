@@ -31,6 +31,9 @@ Free · Original (the photo's own shape) · Square · 5:4 · 4:3 · 3:2 · 16:9
 
 Each has a button too. The editor starts from the photo as you see it, already upright.
 
+A right-click on the picture, or <kbd>Shift+F10</kbd> or the Menu key, opens the editor's menu:
+turn, flip, the next shape, Undo, Redo and Reset, then Save and Cancel.
+
 ## Undo
 
 Every step can be undone and redone, Reset included:
