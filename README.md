@@ -117,9 +117,14 @@ does not understand stops it rather than being guessed. It is a JDK 25 compact s
 java scripts/GenCommands.java                       # ../Mirada, newest vX.Y.Z tag
 java scripts/GenCommands.java /path/to/Mirada
 java scripts/GenCommands.java --ref=main            # preview a branch; don't commit its output
+java scripts/GenCommands.java --ref=v0.3.0 --data-only   # an older release's own page only
 ```
 
-or `MIRADA_REPO`. The output is committed, so the site build needs no access to the Mirada
+or `MIRADA_REPO`. Each run also writes `src/data/keybindings/<version>.json`, which
+`/v/<version>/keybindings/` is built from: that release's commands and keys, each row anchored by the
+id the app knows the command by (`view.zoomIn`). Mirada's command palette opens its own release's
+page at the selected command (Pauta PAL-08), so every release's file stays, and the run after a
+release adds the new one. The output is committed, so the site build needs no access to the Mirada
 repository (it isn't checked out in CI). Re-run it after each release. The second ways into a
 command (Space for Next Image, Preview's keys on a Mac) are prose on the Keybindings page, from
 `ShortcutsWindow.also`; check them there after a release too.

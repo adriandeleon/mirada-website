@@ -46,7 +46,12 @@ move follow your keymap (**Settings › Keys › Keymap**):
 | Move by a page | <kbd>Page Up</kbd> <kbd>Page Down</kbd> | <kbd>M-v</kbd> <kbd>C-v</kbd>, and Page Up and Down |
 | The first and the last row | <kbd>Ctrl+Home</kbd> <kbd>Ctrl+End</kbd> (<kbd>⌘</kbd> on a Mac) | <kbd>M-&lt;</kbd> <kbd>M-&gt;</kbd> |
 | Run the selected command | <kbd>Enter</kbd> | <kbd>Enter</kbd> |
+| Open the selected command's page | <kbd>Ctrl+H</kbd> | <kbd>Shift+F1</kbd> |
 | Close | <kbd>Esc</kbd> | <kbd>Esc</kbd> or <kbd>C-g</kbd> |
+
+The help key opens the command's row on the Keybindings page of your own version of Mirada (from
+0.5.0), so its keys and its words are the ones you have. A keymap that takes all three of
+<kbd>Ctrl+H</kbd>, <kbd>F1</kbd> and <kbd>Shift+F1</kbd> for commands leaves the palette without one.
 
 Closing the palette or a picker puts the focus back where it was.
 
