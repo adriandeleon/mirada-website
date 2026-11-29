@@ -1,6 +1,7 @@
 ---
 import { href } from "../lib/site";
 import Layout from "../layouts/Layout.astro";
+import KeybindingsTable from "../components/KeybindingsTable.astro";
 import { commandGroups } from "../lib/commands";
 import { keysOf } from "../lib/keys";
 import { version } from "../lib/mirada";
@@ -37,30 +38,7 @@ const bound = groups.reduce((n, g) => n + g.commands.filter((c) => c.keys).lengt
       <span>Bare letters, as there is no text to type into; <kbd data-mac="⌘">Ctrl</kbd> for the file and window commands</span>
     </div>
 
-    <div class="columns">
-      {
-        groups.map((g) => (
-          <section class="group">
-            <h2>{g.title}</h2>
-            <table>
-              <tbody>
-                {g.commands.map((c) => (
-                  <tr id={c.id}>
-                    <td class="title">
-                      {c.title}
-                      <span class="desc">{c.description}</span>
-                    </td>
-                    <td class="keys">
-                      {c.keys ? <kbd data-mac={c.keys.mac}>{c.keys.pc}</kbd> : <span class="none">palette</span>}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </section>
-        ))
-      }
-    </div>
+    <KeybindingsTable groups={commandGroups} />
 
     <p class="note">
       Each command has a second way in, too. <kbd>Space</kbd> and
@@ -104,55 +82,6 @@ const bound = groups.reduce((n, g) => n + g.commands.filter((c) => c.keys).lengt
     color: var(--faint);
     font-size: 0.85rem;
     margin: 0 0 2rem;
-  }
-  .columns {
-    columns: 2 26rem;
-    column-gap: 2.5rem;
-  }
-  .group {
-    break-inside: avoid;
-    margin: 0 0 2rem;
-  }
-  .group h2 {
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--faint);
-    margin: 0 0 0.4rem;
-    padding-bottom: 0.4rem;
-    border-bottom: 1px solid var(--border);
-  }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.93rem;
-  }
-  td {
-    padding: 0.42rem 0;
-    border-bottom: 1px solid var(--border-soft);
-    vertical-align: top;
-  }
-  tr:target td {
-    background: var(--accent-soft);
-  }
-  .title {
-    color: var(--text);
-    padding-right: 1rem;
-  }
-  .keys {
-    text-align: right;
-    white-space: nowrap;
-  }
-  .desc {
-    display: block;
-    color: var(--faint);
-    font-size: 0.8rem;
-    line-height: 1.4;
-    margin-top: 0.1rem;
-  }
-  .none {
-    color: var(--faint);
-    font-size: 0.8rem;
   }
   .note {
     color: var(--muted);
