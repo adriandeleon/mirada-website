@@ -1,6 +1,6 @@
 ---
 title: Keyboard and the palette
-description: How Mirada's keys are chosen, the keymaps, the command palette and its own keys, Go to Image and Open Recent, the Mac's keys, and changing the keys that open the palette.
+description: How Mirada's keys are chosen, the keymaps, the command palette and its own keys, Go to Image and Open Recent, the Mac's keys, and changing any command's keys, the palette's included.
 category: Make it yours
 order: 9
 ---
@@ -110,8 +110,24 @@ bad edit never leaves the palette without a way in.
 
 ## Your own keys
 
-Any command can be given keys of your own in `settings.json`, as `keys.<command id>`, and they
-win over the keymap's; a blank value (`""`) takes its keys away:
+Any command can be given keys of your own, and they win over the keymap's. **Settings → Keys →
+Command keys** lists every command with its group and its keys; **Customize Keys…** in the palette
+opens it. Type in the field over the list to find a command by name or by key (`rotate`, `Ctrl+R`).
+Then, on a command's row:
+
+- **Add a key…**, or <kbd>Enter</kbd> or <kbd>Space</kbd> on the row, waits for a key: press it, or
+  <kbd>Esc</kbd> to cancel. The key joins the command's others.
+- **No keys**, or <kbd>Delete</kbd> on the row, takes all of its keys away.
+- **Default** puts the keymap's keys back.
+
+A key another command already has (where both work: the editor's keys are apart from the viewer's)
+is named under the list and in that command's row, and Mirada asks before it moves. **Reassign**
+gives it to the new command, and the other one keeps the rest of its keys; **Cancel** leaves it
+where it was. Default asks the same way when one of the keymap's keys has gone to another command
+since. The palette's last key is never taken, so there is always a way in.
+
+They are kept in `settings.json` as `keys.<command id>`, which you can also edit by hand; a blank
+value (`""`) takes a command's keys away:
 
 ```json
 "keys.go.next" : "n space",
