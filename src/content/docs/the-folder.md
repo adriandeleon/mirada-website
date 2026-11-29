@@ -29,7 +29,8 @@ Hidden files are left out. Everything Mirada can open is listed: see [Formats](/
 By default the folder is in **natural name order**, the way a person counts, so `IMG_9` comes
 before `IMG_10`. It can also be sorted by **date** (when each file was last changed) or **size**,
 and any of them **reversed**: from the palette (Sort by Name, Sort by Date, Sort by Size, Reverse
-Order), the right-click menu, the menus, or [Settings](/docs/settings). The order is remembered.
+Order), a right-click on the thumbnail strip past its last image, the menus, or
+[Settings](/docs/settings). The order is remembered.
 
 ## Go to Image
 
