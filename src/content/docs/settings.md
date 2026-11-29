@@ -49,8 +49,9 @@ moment you make it; there is no Save button.
 
 ## Keys
 
-- **Keymap**: Mirada's own keys or Emacs's. It also sets the keys that move in the palette, its
-  pickers and the lists; see [The command palette](/docs/keyboard#the-command-palette).
+- **Keymap**: Mirada's own keys (CUA), Emacs's, IntelliJ IDEA's, VS Code's or Sublime Text's; see
+  [Keymaps](/docs/keyboard#keymaps). It also sets the keys that move in the palette, its pickers and
+  the lists; see [The command palette](/docs/keyboard#the-command-palette).
 - **Command palette**: the keys that open it. See [Changing the palette's keys](/docs/keyboard#changing-the-palettes-keys).
 
 ## The settings file
