@@ -21,6 +21,11 @@ lists them all.
   <kbd>⌘I</kbd> shows the properties, <kbd>⌘R</kbd> and <kbd>⌘L</kbd> rotate and <kbd>⌃⌘F</kbd> is
   full screen, as in Preview and Finder. Mirada's own keys work there too, and <kbd>Backspace</kbd>
   alone always steps back: it never deletes anything.
+- **<kbd>F6</kbd> moves between the image and the panels.** **Next Region** and **Previous Region**
+  (<kbd>F6</kbd> and <kbd>Shift+F6</kbd>, or <kbd>Alt+Page Down</kbd> and <kbd>Alt+Page Up</kbd>)
+  take the focus from the image to the thumbnail strip and the properties sidebar while they are
+  open, and ring the one it is in. A screen reader reads where you are; the keys still step, zoom
+  and turn the image wherever the focus is.
 
 ## The command palette
 
