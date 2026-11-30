@@ -51,22 +51,27 @@ From then on, `sudo apt upgrade` brings each new release.
 
 ### The first launch
 
-The macOS and Windows installers are not signed yet, so each asks once:
-
-- **macOS** refuses the first launch of an app that is not notarized. Open **System Settings →
-  Privacy & Security**, find Mirada near the bottom, and choose **Open Anyway**.
-- **Windows** SmartScreen warns about an unknown publisher: choose **More info → Run anyway**.
+- **macOS**: from 0.4.0 the dmg is signed and notarized by Apple, so Mirada opens like any other
+  app. Releases before 0.4.0 are not notarized, and macOS refuses their first launch: open
+  **System Settings → Privacy & Security**, find Mirada near the bottom, and choose **Open
+  Anyway**.
+- **Windows**: the installer is not signed yet, so SmartScreen warns about an unknown publisher
+  once: choose **More info → Run anyway**.
 
 ### Checking a download
 
-Each release carries `SHA256SUMS`, signed as `SHA256SUMS.asc` with the key published beside it,
-`mirada-signing-key.asc`. To check every file you downloaded:
+From 0.4.0, each release carries `checksums_sha256.txt`, signed as `checksums_sha256.txt.asc`
+with the key published beside it, `mirada-signing-key.asc`. To check every file you downloaded:
 
 ```bash
 gpg --import mirada-signing-key.asc
-gpg --verify SHA256SUMS.asc
-sha256sum -c --ignore-missing SHA256SUMS
+gpg --verify checksums_sha256.txt.asc
+sha256sum -c --ignore-missing checksums_sha256.txt
 ```
+
+Each Linux package also has its own signature beside it (`.asc`), and every file has a build
+provenance attestation: `gh attestation verify <file> --repo adriandeleon/Mirada`. Releases
+before 0.4.0 name the checksums `SHA256SUMS` and `SHA256SUMS.asc`.
 
 ## Open something
 

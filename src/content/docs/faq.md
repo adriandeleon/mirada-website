@@ -48,9 +48,10 @@ decoders that do the heavy work are native C libraries in any case.
 
 ## Why does macOS (or Windows) warn on the first launch?
 
-The macOS and Windows builds are not signed yet. On macOS open **System Settings → Privacy &
-Security** and choose **Open Anyway**; on Windows choose **More info → Run anyway**. Each release's
-`SHA256SUMS` is signed, so you can check what you downloaded: see
+From 0.4.0 the macOS dmg is signed and notarized, so macOS opens it without asking; releases
+before it are not, so open **System Settings → Privacy & Security** and choose **Open Anyway**.
+The Windows installer is not signed yet: choose **More info → Run anyway**. Each release's
+checksums are signed, so you can check what you downloaded: see
 [Getting started](/docs/getting-started#checking-a-download).
 
 ## A double-click in Finder opens an empty window on my Intel Mac.
