@@ -22,6 +22,33 @@ the image types it opens, so it appears under "Open With" for a photo.
 
 The Linux packages install on Debian 12 and Ubuntu 22.04 and anything newer.
 
+### With apt, kept up to date
+
+On Debian, Ubuntu and their derivatives, Mirada is in the [Vitrina](https://vitrina-project.dev)
+apt repository, for amd64 and arm64. Add the repository once:
+
+```bash
+sudo install -d -m 0755 /etc/apt/keyrings
+curl -fsSL https://vitrina-project.dev/vitrina.asc | sudo tee /etc/apt/keyrings/vitrina.asc > /dev/null
+sudo tee /etc/apt/sources.list.d/vitrina.sources > /dev/null <<'EOF'
+Types: deb
+URIs: https://vitrina-project.dev/apt
+Suites: stable
+Components: main
+Architectures: amd64 arm64
+Signed-By: /etc/apt/keyrings/vitrina.asc
+EOF
+sudo apt update
+```
+
+Then install Mirada:
+
+```bash
+sudo apt install mirada
+```
+
+From then on, `sudo apt upgrade` brings each new release.
+
 ### The first launch
 
 The macOS and Windows installers are not signed yet, so each asks once:
