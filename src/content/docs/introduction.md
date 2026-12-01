@@ -1,6 +1,6 @@
 ---
 title: Introduction
-description: What Mirada is, what version 0.3.0 can do, what it is built from, and how the documentation is organized.
+description: What Mirada is, what version 0.4.0 can do, what it is built from, and how the documentation is organized.
 category: Getting started
 order: 1
 ---
@@ -11,7 +11,7 @@ folder, close. It is free and open source under the MIT License.
 It runs on macOS (Apple silicon and Intel), Windows (x64) and Linux (x64 and ARM64). The installers
 carry everything it needs, the image codecs included, so there is nothing else to install.
 
-Version 0.3.0, released on 2026-11-05, is the latest release. Downloads are on the
+Version 0.4.0, released on 2026-11-30, is the latest release. Downloads are on the
 [releases page](https://github.com/adriandeleon/Mirada/releases).
 
 ## The idea

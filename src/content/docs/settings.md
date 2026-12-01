@@ -98,12 +98,12 @@ Leave `schemaVersion` as it is: it tells Mirada which version of the file it is 
 written by a newer Mirada is kept as `settings.json.v<n>.bak` and the defaults load, so an older
 Mirada never overwrites it unseen.
 
-Mirada 0.4.0 and earlier kept the same settings in `settings.properties`, one `key=value` per line.
+Mirada 0.3.0 and earlier kept the same settings in `settings.properties`, one `key=value` per line.
 The first start of a newer Mirada writes them to `settings.json` and keeps the old file as
 `settings.properties.bak`; the bookmarks move from `bookmarks.properties` the same way.
 
 Where Mirada was is kept beside it, in `session.json`: the window's place and size, which
 panels were open, the last ten folders for Open Recent, and the zoom of the last image you left
 zoomed in, which comes back when you open that image again. It describes this computer, so Export
-Configuration leaves it out. Mirada 0.4.0 and earlier kept the window's place and the recent folders
+Configuration leaves it out. Mirada 0.3.0 and earlier kept the window's place and the recent folders
 in `settings.properties`; the first start moves them over.

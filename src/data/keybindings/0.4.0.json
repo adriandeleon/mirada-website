@@ -76,6 +76,8 @@
         { "id": "view.thumbnailsAtSide", "title": "Thumbnails at the Side", "description": "Stands the thumbnails in a column down the left instead of a row along the bottom.", "pc": null, "mac": null },
         { "id": "view.thumbnailNames", "title": "Names Instead of Thumbnails", "description": "Lists the folder by file name in the strip, instead of pictures.", "pc": null, "mac": null },
         { "id": "view.thumbnailCaptions", "title": "Names Under Thumbnails", "description": "Writes each image's file name under its thumbnail in the strip.", "pc": null, "mac": null },
+        { "id": "view.nextRegion", "title": "Next Region", "description": "Moves the focus to the next part of the window: the image, the thumbnails, the properties.", "pc": ["F6"], "mac": ["F6"] },
+        { "id": "view.previousRegion", "title": "Previous Region", "description": "Moves the focus back to the previous part of the window: the properties, the thumbnails, the image.", "pc": ["Shift", "F6"], "mac": ["Shift", "F6"] },
         { "id": "view.statusBar", "title": "Status Bar", "description": "Shows the line along the bottom of the window that says what the last command did.", "pc": null, "mac": null }
       ]
     },
@@ -107,6 +109,7 @@
         { "id": "settings.uiZoom", "title": "Interface Zoom…", "description": "Chooses how large the menus, header, status bar, palette and windows are drawn.", "pc": null, "mac": null },
         { "id": "settings.paletteKeys", "title": "Command Palette Keys…", "description": "Opens Settings waiting for a key: pressed, it opens the palette from then on; one already listed is taken off.", "pc": null, "mac": null },
         { "id": "settings.resetPaletteKeys", "title": "Default Command Palette Keys…", "description": "Puts back the keys that open the palette at first; any added since are taken off.", "pc": null, "mac": null },
+        { "id": "settings.editKeys", "title": "Customize Keys…", "description": "Opens Settings at the list of every command and its keys, to give a command a key or take one away.", "pc": null, "mac": null },
         { "id": "settings.checkForUpdatesDaily", "title": "Check for Updates Daily", "description": "Turns on or off asking GitHub, once a day, whether a newer Mirada is out.", "pc": null, "mac": null },
         { "id": "settings.titleBarMenus", "title": "Menu Bar in the Title Bar", "description": "Puts the menu bar in the window's title bar, or under the system's title bar; from the next start.", "pc": null, "mac": null },
         { "id": "config.export", "title": "Export Configuration…", "description": "Saves the settings, keys, bookmarks and notes to a zip, to keep or to take to another computer.", "pc": null, "mac": null },
@@ -127,6 +130,8 @@
         { "id": "log.findPrevious", "title": "Find Previous in Debug Log", "description": "Goes to the previous match of the Debug Log's find bar, wrapping at the start.", "pc": ["Shift", "F3"], "mac": ["Shift", "Cmd", "G"] },
         { "id": "log.findMatchCase", "title": "Match Case in Debug Log", "description": "Makes the Debug Log's find bar tell capitals apart, or stop telling them apart.", "pc": ["Alt", "C"], "mac": ["Option", "Cmd", "C"] },
         { "id": "log.refresh", "title": "Refresh Debug Log", "description": "Shows what is logged now in the Debug Log window.", "pc": ["F5"], "mac": ["Cmd", "R"] },
+        { "id": "help.doctor", "title": "Doctor", "description": "Checks what Mirada depends on outside itself: the image codecs, the config folder, the trash and printing, each with what to do when it fails.", "pc": null, "mac": null },
+        { "id": "help.copyDoctor", "title": "Copy Doctor Report", "description": "Runs the Doctor's checks and puts them on the clipboard as text, for a bug report.", "pc": null, "mac": null },
         { "id": "help.reportProblem", "title": "Report a Problem…", "description": "Writes a report with private details taken out, for you to read and edit, then opens a GitHub issue with it. Nothing is sent by itself.", "pc": null, "mac": null },
         { "id": "help.checkForUpdates", "title": "Check for Updates", "description": "Asks GitHub whether a newer Mirada is out. Nothing is downloaded.", "pc": null, "mac": null },
         { "id": "help.openRelease", "title": "Open the New Release", "description": "Opens the newer release's page in the browser, to download it from there.", "pc": null, "mac": null },
