@@ -24,6 +24,7 @@ Everything is in one folder, `~/.mirada` (your home folder's `.mirada`), or the 
 | `session.json` | The window's place, which panels were open, the last ten folders you opened, the path and zoom of the last image you left zoomed in, and when the update check last ran | To come back as you left it | Replaced as you use Mirada |
 | `recovery/` | An edit you have not saved yet: the image's path and the turns, flips and crop, not the picture | To offer the edit back after a crash | Until you save, discard or close the edit |
 | `mirada-session.log`, `mirada-session.prev.log` | What Mirada logged in this session and the one before, which can include the paths of files it could not open | To find out what went wrong | Replaced at each start |
+| `mirada-session-<number>.log` | The same, for a second Mirada running at the same time as the first | To find out what went wrong | Until you delete it |
 
 While it runs, Mirada also keeps `instance.lock` and `instance.sock` there, which let a second launch
 find the first; they hold nothing about you. A settings, session or bookmarks file that Mirada converts or cannot read is kept beside the new one
@@ -73,7 +74,8 @@ Mirada sends nothing else, and sells or shares nothing.
 - **Delete one bookmark or note**: in the [Bookmarks and Notes](/docs/bookmarks) window.
 - **Forget the recent folders**: quit Mirada and delete `session.json`.
 - **Delete everything**: quit Mirada and delete the `.mirada` folder. Uninstalling Mirada leaves
-  that folder in place, so delete it yourself if you want nothing left.
+  that folder in place, so delete it yourself if you want nothing left. On macOS and Windows, delete
+  the folder that 0.3.0 and earlier used too, if it is still there.
 
 ## Changes and questions
 
