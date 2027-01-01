@@ -11,10 +11,11 @@ Yes. It is free and open source under the MIT License, with no paid tier, no acc
 
 ## Does it collect anything?
 
-No. Mirada sends nothing anywhere: no telemetry, no crash reports. Once a day it asks GitHub for
-the latest release, to say when a newer one is out, and **Settings › Updates** turns that off. It
+No. Mirada sends nothing about you anywhere: no telemetry, no crash reports. Once a day it asks GitHub for
+the latest release, to say when a newer one is out, and **Settings › General** turns that off. It
 reads the files you open and writes only its own settings, and what you ask it to (a rename, a move
-to the Trash, an edit saved as a new file).
+to the Trash, an edit saved as a new file). The [privacy policy](/docs/privacy) says what each file
+it keeps holds, and how to delete it.
 
 ## Does it change my photos?
 
